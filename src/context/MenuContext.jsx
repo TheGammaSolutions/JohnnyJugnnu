@@ -45,34 +45,57 @@ export const MenuProvider = ({ children }) => {
     useEffect(() => {
         // Listen for real-time updates from Firestore
         const q = query(collection(db, "menu_items"), orderBy("category"));
-        const unsubscribe = onSnapshot(q, (snapshot) => {
+
+        let isFirstFetch = true;
+
+        const unsubscribe = onSnapshot(q, async (snapshot) => {
             const items = [];
             snapshot.forEach((doc) => {
                 items.push({ ...doc.data(), id: doc.id });
             });
 
-            // If Firestore is empty (first time), populate it with initialMenu
-            if (items.length === 0 && loading) {
-                populateInitialMenu();
+            if (isFirstFetch) {
+                isFirstFetch = false;
+                // If Firestore is empty on the very first load, try to populate it
+                if (items.length === 0) {
+                    console.log("Firestore empty. Attempting auto-population...");
+                    await populateInitialMenu();
+                    // populateInitialMenu doesn't need to set loading=false 
+                    // because the next snapshot will trigger once the data is written
+                } else {
+                    setMenuItems(items);
+                    setLoading(false);
+                }
             } else {
+                // For all subsequent updates
                 setMenuItems(items);
                 setLoading(false);
             }
         }, (error) => {
-            console.error("Firestore read error:", error);
-            setLoading(false);
+            console.error("Firestore Error:", error);
+            // Fallback to local data if firestore fails
+            if (isFirstFetch) {
+                setMenuItems(initialMenu);
+                setLoading(false);
+            }
         });
 
         return () => unsubscribe();
-    }, [loading]);
+    }, []);
 
     const populateInitialMenu = async () => {
         try {
+            const colRef = collection(db, "menu_items");
+            // Use sequential adds for simplicity in first-run
             for (const item of initialMenu) {
-                await addDoc(collection(db, "menu_items"), item);
+                await addDoc(colRef, item);
             }
+            console.log("Population complete.");
         } catch (error) {
             console.error("Error populating menu:", error);
+            // If population fails (rules/missing DB), still stop loading
+            setMenuItems(initialMenu);
+            setLoading(false);
         }
     };
 
