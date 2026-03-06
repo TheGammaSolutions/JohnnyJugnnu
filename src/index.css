@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0D0D12;
+  --color-brand-brown: #C5A35D;
+  /* Light Brown brand color */
+  --color-ivory: #FAF8F5;
+  --color-slate: #2A2A35;
+
+  --font-inter: "Inter", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+  --font-jetbrains: "JetBrains Mono", monospace;
+
+  --radius-xl: 2rem;
+  --radius-2xl: 3rem;
+}
+
+@layer base {
+  :root {
+    --background: 250 248 245;
+    /* ivory */
+    --foreground: 13 13 18;
+    /* obsidian */
+    --card: 255 255 255;
+    --primary: 197 163 93;
+    /* brand-brown in RGB-ish */
+    --accent: 42 42 53;
+    /* slate */
+  }
+
+  .dark {
+    --background: 13 13 18;
+    --foreground: 250 248 245;
+    --card: 26 26 31;
+    --accent: 197 163 93;
+  }
+
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: var(--font-inter);
+    overflow-x: hidden;
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-inter);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+  }
+
+  .magnetic-btn {
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+  }
+
+  .magnetic-btn:hover {
+    transform: scale(1.03);
+  }
+
+  .text-drama {
+    font-family: var(--font-playfair);
+    font-style: italic;
+  }
+
+  .text-data {
+    font-family: var(--font-jetbrains);
+  }
+
+  .glass-card {
+    background: rgba(var(--card), 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(var(--foreground), 0.05);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-brown);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--foreground));
+}
