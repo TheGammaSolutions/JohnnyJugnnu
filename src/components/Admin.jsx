@@ -9,7 +9,7 @@ const Admin = () => {
     const [isAdding, setIsAdding] = useState(false);
 
     const [email, setEmail] = useState("");
-    const [newItem, setNewItem] = useState({ name: '', price: '', category: 'Burger', desc: '' });
+    const [newItem, setNewItem] = useState({ name: '', price: '', category: 'Burger', description: '' });
     const [editingId, setEditingId] = useState(null);
 
     const handleLogin = (e) => {
@@ -143,8 +143,8 @@ const Admin = () => {
                                 <label className="text-[10px] font-data text-primary/60 uppercase">Manifest Description</label>
                                 <input
                                     className="bg-foreground/5 border border-foreground/10 px-6 py-4 rounded-xl outline-none focus:border-primary/40 transition-all font-bold text-foreground"
-                                    value={newItem.desc}
-                                    onChange={e => setNewItem({ ...newItem, desc: e.target.value })}
+                                    value={newItem.description}
+                                    onChange={e => setNewItem({ ...newItem, description: e.target.value })}
                                     required
                                 />
                             </div>
@@ -185,7 +185,7 @@ const Admin = () => {
                                             <span className="text-data text-primary text-[10px] uppercase tracking-[0.2em] block mb-2 opacity-50">{item.category}</span>
                                             <h4 className="text-2xl font-black uppercase tracking-tighter text-foreground">{item.name}</h4>
                                             <p className="text-primary font-data font-bold text-lg">Rs. {item.price}</p>
-                                            <p className="text-foreground/40 text-sm mt-1">{item.desc}</p>
+                                            <p className="text-foreground/40 text-sm mt-1">{item.description}</p>
                                         </div>
                                     )}
                                 </div>

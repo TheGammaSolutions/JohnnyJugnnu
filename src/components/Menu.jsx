@@ -1,7 +1,7 @@
 import React from 'react';
 import { useMenu } from '../context/MenuContext';
 
-const MenuItem = ({ name, price, desc, category }) => (
+const MenuItem = ({ name, price, description, category }) => (
     <div className="group bg-card p-10 rounded-[3rem] border border-foreground/5 shadow-sm hover:shadow-2xl transition-all duration-700 hover:-translate-y-4 hover:bg-foreground hover:text-background relative overflow-hidden">
         {/* Magnetic Backdrop Grid */}
         <div className="absolute inset-0 opacity-[0.03] group-hover:opacity-[0.05] pointer-events-none transition-opacity" style={{ backgroundImage: 'radial-gradient(circle, currentColor 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
@@ -18,7 +18,7 @@ const MenuItem = ({ name, price, desc, category }) => (
             </div>
 
             <h4 className="text-foreground dark:text-ivory text-3xl font-black group-hover:text-brand-brown transition-colors mb-4 uppercase tracking-tighter leading-none">{name}</h4>
-            <p className="text-foreground/40 dark:text-ivory/40 group-hover:text-background/60 text-sm leading-relaxed transition-colors flex-grow font-medium">{desc}</p>
+            <p className="text-foreground/40 dark:text-ivory/40 group-hover:text-background/60 text-sm leading-relaxed transition-colors flex-grow font-medium">{description}</p>
 
             <div className="mt-8 pt-8 border-t border-foreground/5 group-hover:border-background/10 transition-colors">
                 <button className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-brown group-hover:text-background transition-colors flex items-center gap-2">
