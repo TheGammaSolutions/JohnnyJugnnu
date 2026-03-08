@@ -45,18 +45,18 @@ const Hero = () => {
             </div>
 
             {/* Content Area */}
-            <div className="relative z-10 w-full max-w-7xl px-8 pb-12 md:pb-32">
+            <div className="relative z-10 w-full max-w-7xl px-4 sm:px-8 pb-12 md:pb-32">
                 <div className="flex flex-col items-start gap-4">
                     <div className="hero-reveal flex items-center gap-3 bg-brand-brown/10 border border-brand-brown/20 px-4 py-2 rounded-full mb-4">
                         <div className="w-1.5 h-1.5 rounded-full bg-brand-brown animate-pulse" />
                         <span className="text-data text-[10px] text-brand-brown uppercase tracking-[0.3em] font-bold">Culinary Atelier | Lahore</span>
                     </div>
 
-                    <h1 className="hero-reveal flex flex-col leading-[0.9] text-foreground transition-colors duration-500">
-                        <span className="text-[14vw] md:text-[7vw] font-black tracking-tighter uppercase whitespace-nowrap">
+                    <h1 className="hero-reveal flex flex-col leading-[0.9] sm:leading-[0.9] text-foreground transition-colors duration-500 max-w-full">
+                        <span className="text-[13vw] sm:text-[14vw] md:text-[7vw] font-black tracking-tighter uppercase whitespace-normal sm:whitespace-nowrap pb-2 md:pb-4 leading-[0.95] sm:leading-none">
                             Indulgence meets
                         </span>
-                        <span className="text-[18vw] md:text-[11vw] font-playfair italic text-brand-brown mt-2 md:-mt-[2vw]">
+                        <span className="text-[18vw] sm:text-[18vw] md:text-[11vw] font-playfair italic text-brand-brown mt-2 sm:mt-2 md:-mt-[2vw]">
                             Precision.
                         </span>
                     </h1>

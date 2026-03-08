@@ -16,12 +16,12 @@ const Footer = () => {
                 />
             </div>
 
-            <div className="max-w-7xl mx-auto px-8 relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
-                    <div className="col-span-1 md:col-span-2">
-                        <div className="flex items-center gap-3 mb-8">
-                            <span className="text-primary font-black text-4xl uppercase tracking-tighter">Johnny & Jugnu</span>
-                            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 w-full overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-16 mb-16 sm:mb-24">
+                    <div className="col-span-1 md:col-span-2 lg:col-span-2 w-full max-w-full">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+                            <span className="text-primary font-black text-2xl min-[340px]:text-3xl sm:text-4xl uppercase tracking-tighter break-words max-w-full">Johnny & Jugnu</span>
+                            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse shrink-0" />
                         </div>
                         <p className="text-background/50 text-xl max-w-sm leading-relaxed mb-10 font-medium italic font-playfair">
                             "Indulgence meets Precision in the heart of Lahore."
@@ -40,35 +40,35 @@ const Footer = () => {
                     </div>
 
                     <div>
-                        <h5 className="text-primary font-bold uppercase tracking-widest text-[10px] mb-10 border-b border-background/10 pb-4">The Atelier</h5>
-                        <ul className="flex flex-col gap-8 text-background/60">
-                            <li className="flex gap-4">
-                                <MapPin size={22} className="text-primary shrink-0" strokeWidth={1.5} />
-                                <span className="font-medium text-sm leading-relaxed">Phase 5, DHA & Johar Town,<br />Lahore, Pakistan</span>
+                        <h5 className="text-primary font-bold uppercase tracking-widest text-[10px] mb-6 sm:mb-10 border-b border-background/10 pb-4">The Atelier</h5>
+                        <ul className="flex flex-col gap-6 sm:gap-8 text-background/60">
+                            <li className="flex gap-3 sm:gap-4 items-start break-words max-w-full">
+                                <MapPin size={20} className="text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
+                                <span className="font-medium text-xs sm:text-sm leading-relaxed max-w-full overflow-wrap-normal">Phase 5, DHA & Johar Town,<br />Lahore, Pakistan</span>
                             </li>
-                            <li className="flex gap-4">
-                                <Phone size={22} className="text-primary shrink-0" strokeWidth={1.5} />
-                                <span className="font-data font-bold">0300-1234567</span>
+                            <li className="flex gap-3 sm:gap-4 items-center break-words max-w-full">
+                                <Phone size={20} className="text-primary shrink-0" strokeWidth={1.5} />
+                                <span className="font-data font-bold text-xs sm:text-sm">0300-1234567</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div>
-                        <h5 className="text-primary font-bold uppercase tracking-widest text-[10px] mb-10 border-b border-background/10 pb-4">Open Logs</h5>
-                        <ul className="flex flex-col gap-4 text-background/60 text-sm font-data">
-                            <li className="flex justify-between border-b border-background/5 pb-2"><span>MON-THU</span> <span className="text-background font-bold uppercase">12:00 - 01:00</span></li>
-                            <li className="flex justify-between border-b border-background/5 pb-2"><span>FRI-SAT</span> <span className="text-background font-bold uppercase">12:00 - 03:00</span></li>
-                            <li className="flex justify-between border-b border-background/5 pb-2"><span>SUNDAY</span> <span className="text-background font-bold uppercase">13:00 - 02:00</span></li>
+                    <div className="w-full max-w-full overflow-hidden">
+                        <h5 className="text-primary font-bold uppercase tracking-widest text-[10px] mb-6 sm:mb-10 border-b border-background/10 pb-4">Open Logs</h5>
+                        <ul className="flex flex-col gap-3 sm:gap-4 text-background/60 text-xs sm:text-sm font-data">
+                            <li className="flex justify-between items-center gap-2 border-b border-background/5 pb-2"><span>MON-THU</span> <span className="text-background font-bold uppercase text-[10px] min-[340px]:text-xs sm:text-sm text-right">12:00 - 01:00</span></li>
+                            <li className="flex justify-between items-center gap-2 border-b border-background/5 pb-2"><span>FRI-SAT</span> <span className="text-background font-bold uppercase text-[10px] min-[340px]:text-xs sm:text-sm text-right">12:00 - 03:00</span></li>
+                            <li className="flex justify-between items-center gap-2 border-b border-background/5 pb-2"><span>SUNDAY</span> <span className="text-background font-bold uppercase text-[10px] min-[340px]:text-xs sm:text-sm text-right">13:00 - 02:00</span></li>
                         </ul>
                     </div>
                 </div>
 
                 {/* Map Section with Custom Highlight */}
-                <div className="relative w-full h-96 rounded-[3rem] overflow-hidden border border-background/10 group mb-24">
-                    <div className="absolute top-8 left-8 z-10 bg-background/10 backdrop-blur-xl border border-background/10 p-4 rounded-2xl md:max-w-xs animate-in slide-in-from-left-4">
-                        <h4 className="text-background font-black uppercase text-xs tracking-widest mb-1">Current Coordinates</h4>
-                        <p className="text-primary font-data text-xs mb-2">31.4815° N, 74.2691° E</p>
-                        <p className="text-background/40 text-[10px] leading-tight font-medium">Precision sear active at this location. Visit the Atelier for visceral indulgence.</p>
+                <div className="relative w-full h-72 sm:h-96 rounded-[2rem] sm:rounded-[3rem] overflow-hidden border border-background/10 group mb-16 sm:mb-24">
+                    <div className="absolute top-4 left-4 sm:top-8 sm:left-8 z-10 bg-background/10 backdrop-blur-xl border border-background/10 p-3 sm:p-4 rounded-xl sm:rounded-2xl max-w-[80%] min-[340px]:max-w-[70%] md:max-w-xs animate-in slide-in-from-left-4">
+                        <h4 className="text-background font-black uppercase text-[10px] sm:text-xs tracking-widest mb-1">Current Coordinates</h4>
+                        <p className="text-primary font-data text-[10px] sm:text-xs mb-1.5 sm:mb-2">31.4815° N, 74.2691° E</p>
+                        <p className="text-background/40 text-[9px] sm:text-[10px] leading-tight font-medium">Precision sear active at this location. Visit the Atelier for visceral indulgence.</p>
                     </div>
 
                     {/* Invert Map for Dark Mode only */}
@@ -84,14 +84,14 @@ const Footer = () => {
                     />
                 </div>
 
-                <div className="pt-12 border-t border-background/5 flex flex-col md:flex-row justify-between items-center gap-8">
-                    <p className="text-background/20 text-data text-[10px] uppercase font-bold tracking-[0.2em]">
+                <div className="pt-8 sm:pt-12 border-t border-background/5 flex flex-col items-center lg:flex-row justify-between gap-6 sm:gap-8">
+                    <p className="text-background/20 text-data text-[8px] sm:text-[10px] uppercase font-bold tracking-[0.1em] sm:tracking-[0.2em] text-center w-full lg:w-auto break-words max-w-full px-2">
                         © 2024 Johnny & Jugnu | Digital Manifest v2.4.1
                     </p>
-                    <div className="flex gap-12 text-data text-[10px] uppercase font-bold tracking-[0.2em] text-background/20 items-center">
-                        <a href="#admin" className="text-primary/40 hover:text-primary transition-colors border border-primary/20 px-3 py-1 rounded-full">The Chef</a>
-                        <a href="#" className="hover:text-primary transition-colors">Privacy_Log</a>
-                        <a href="#" className="hover:text-primary transition-colors">Terms_of_Service</a>
+                    <div className="flex flex-wrap justify-center gap-4 sm:gap-8 lg:gap-12 text-data text-[8px] sm:text-[10px] uppercase font-bold tracking-[0.1em] sm:tracking-[0.2em] text-background/20 items-center w-full lg:w-auto">
+                        <a href="#admin" className="text-primary/40 hover:text-primary transition-colors border border-primary/20 px-3 py-1 rounded-full whitespace-nowrap">The Chef</a>
+                        <a href="#" className="hover:text-primary transition-colors whitespace-nowrap">Privacy</a>
+                        <a href="#" className="hover:text-primary transition-colors whitespace-nowrap">Terms</a>
                     </div>
                 </div>
             </div>

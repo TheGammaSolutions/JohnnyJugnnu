@@ -46,13 +46,13 @@ const Navbar = () => {
                 </div>
 
                 {/* Desktop Links */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden lg:flex items-center gap-6 xl:gap-8">
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
                             className={cn(
-                                "font-bold uppercase text-sm tracking-widest transition-all",
+                                "font-bold uppercase text-xs xl:text-sm tracking-widest transition-all",
                                 isScrolled
                                     ? "text-white/70 hover:text-primary"
                                     : "text-foreground/70 hover:text-brand-brown"
@@ -70,13 +70,13 @@ const Navbar = () => {
                         {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                     </button>
 
-                    <button className="bg-brand-brown text-white dark:text-obsidian px-6 py-2 rounded-full font-bold magnetic-btn transition-all">
+                    <button className="bg-brand-brown text-white dark:text-obsidian px-5 xl:px-6 py-2 rounded-full font-bold text-sm magnetic-btn transition-all whitespace-nowrap">
                         Book a table
                     </button>
                 </div>
 
-                {/* Mobile Toggle */}
-                <div className="flex items-center gap-4 md:hidden">
+                {/* Mobile/Tablet Toggle */}
+                <div className="flex items-center gap-4 lg:hidden">
                     <button onClick={toggleTheme} className="p-2 text-foreground">
                         {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                     </button>
